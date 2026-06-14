@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Reset ──────────────────────────────────────────────────────── */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white text-black;
+    font-family: var(--font-sans), sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ── Selection ───────────────────────────────────────────────────── */
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+
+  /* ── Scrollbar ───────────────────────────────────────────────────── */
+  ::-webkit-scrollbar            { width: 2px; }
+  ::-webkit-scrollbar-track      { background: transparent; }
+  ::-webkit-scrollbar-thumb      { background: #999; border-radius: 1px; }
+
+  /* ── Typography defaults ─────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), serif;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer utilities {
+  /* ── Editorial link — text underline, hover fade ─────────────────── */
+  .link-editorial {
+    @apply relative inline-block;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: opacity 0.4s ease;
+  }
+  .link-editorial:hover {
+    opacity: 0.35;
+  }
+
+  /* ── Editorial button — uppercase tracked text + underline ───────── */
+  .btn-editorial {
+    @apply inline-block text-xs tracking-editorial uppercase;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+    font-family: var(--font-sans), sans-serif;
+  }
+  .btn-editorial:hover {
+    opacity: 0.35;
+  }
+  .btn-editorial:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ── Section label ────────────────────────────────────────────────── */
+  .label-section {
+    @apply text-xs tracking-editorial uppercase text-zinc-400;
+  }
+
+  /* ── Thin divider ─────────────────────────────────────────────────── */
+  .divider {
+    @apply w-full h-px bg-zinc-200;
+  }
+
+  /* ── Swipe feed — lock scroll ─────────────────────────────────────── */
+  .feed-active {
+    overflow: hidden;
+    touch-action: none;
+  }
+}
